@@ -1,0 +1,679 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#0f172a;
+
+    color:#ffffff;
+
+    overflow-x:hidden;
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#22c55e;
+    border-radius:10px;
+}
+
+/* ==========================
+   OVERLAY
+========================== */
+
+#intro-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.9);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+}
+
+.intro-box{
+
+    width:90%;
+    max-width:500px;
+
+    background:#111827;
+
+    border:1px solid #22c55e;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    padding:40px;
+}
+
+.intro-box h1{
+
+    margin-bottom:20px;
+
+    color:#22c55e;
+}
+
+.intro-box p{
+
+    margin-bottom:25px;
+
+    color:#cbd5e1;
+}
+
+.intro-box button{
+
+    border:none;
+
+    background:#22c55e;
+
+    color:white;
+
+    padding:15px 30px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    font-weight:600;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+header{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    z-index:1000;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 8%;
+
+    background:rgba(15,23,42,.95);
+
+    backdrop-filter:blur(12px);
+}
+
+.logo{
+
+    font-size:1.2rem;
+
+    font-weight:700;
+
+    color:#22c55e;
+}
+
+nav{
+
+    display:flex;
+
+    gap:25px;
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+nav a:hover{
+
+    color:#22c55e;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:120px 20px 50px;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.6),
+    rgba(0,0,0,.6)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1500&q=80");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+
+    max-width:850px;
+}
+
+.tag{
+
+    display:inline-block;
+
+    background:#22c55e;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    margin-bottom:25px;
+
+    font-weight:600;
+}
+
+.hero h1{
+
+    font-size:3rem;
+
+    line-height:1.2;
+
+    margin-bottom:25px;
+}
+
+.hero p{
+
+    color:#cbd5e1;
+
+    font-size:1.1rem;
+
+    margin-bottom:30px;
+}
+
+.primary-btn{
+
+    border:none;
+
+    background:#22c55e;
+
+    color:white;
+
+    padding:18px 35px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.primary-btn:hover{
+
+    transform:translateY(-3px);
+}
+
+/* ==========================
+   SECTIONS
+========================== */
+
+section{
+
+    padding:100px 8%;
+}
+
+section h2{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+    font-size:2rem;
+}
+
+/* ==========================
+   PROGRESS BAR
+========================== */
+
+.progress-container{
+
+    width:100%;
+
+    max-width:900px;
+
+    margin:auto;
+
+    background:#1e293b;
+
+    height:35px;
+
+    border-radius:30px;
+
+    overflow:hidden;
+}
+
+.progress-bar{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(
+    90deg,
+    #22c55e,
+    #16a34a);
+
+    transition:1s;
+}
+
+#progressText{
+
+    text-align:center;
+
+    margin-top:20px;
+
+    font-size:1.1rem;
+}
+
+/* ==========================
+   NOTIFICAÇÕES
+========================== */
+
+#notificationArea{
+
+    max-width:700px;
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+}
+
+.notification{
+
+    background:#111827;
+
+    border-left:5px solid #22c55e;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    animation:slideIn .4s ease;
+}
+
+@keyframes slideIn{
+
+    from{
+
+        opacity:0;
+        transform:translateX(-40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateX(0);
+
+    }
+}
+
+/* ==========================
+   RODA
+========================== */
+
+.wheel-section{
+
+    text-align:center;
+}
+
+.wheel-wrapper{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin:40px 0;
+}
+
+.wheel{
+
+    width:320px;
+    height:320px;
+
+    border-radius:50%;
+
+    border:10px solid white;
+
+    position:relative;
+
+    background:
+    conic-gradient(
+    #22c55e 0deg 60deg,
+    #7c3aed 60deg 120deg,
+    #22c55e 120deg 180deg,
+    #7c3aed 180deg 240deg,
+    #22c55e 240deg 300deg,
+    #7c3aed 300deg 360deg
+    );
+
+    transition:5s ease-out;
+}
+
+.wheel-center{
+
+    position:absolute;
+
+    width:100px;
+    height:100px;
+
+    background:white;
+
+    color:#111827;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:700;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+}
+
+#spinButton{
+
+    background:#22c55e;
+
+    border:none;
+
+    color:white;
+
+    padding:15px 35px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:700;
+}
+
+#wheelResult{
+
+    margin-top:25px;
+
+    font-size:1.2rem;
+
+    font-weight:600;
+}
+
+/* ==========================
+   CARDS
+========================== */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+}
+
+.card{
+
+    background:#111827;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    transition:.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+}
+
+.card h3{
+
+    margin-bottom:15px;
+
+    color:#22c55e;
+}
+
+/* ==========================
+   WARNING
+========================== */
+
+.warning-section ul{
+
+    max-width:700px;
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    list-style:none;
+}
+
+.warning-section li{
+
+    background:#111827;
+
+    padding:18px;
+
+    border-radius:10px;
+}
+
+/* ==========================
+   MODAL
+========================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.85);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+}
+
+.modal-content{
+
+    width:90%;
+
+    max-width:500px;
+
+    background:white;
+
+    color:#111827;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    text-align:center;
+}
+
+.modal-content h2{
+
+    color:red;
+
+    margin-bottom:20px;
+}
+
+.modal-content button{
+
+    margin-top:20px;
+
+    background:#22c55e;
+
+    border:none;
+
+    color:white;
+
+    padding:12px 25px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+/* ==========================
+   PROTEÇÃO
+========================== */
+
+.protection-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+}
+
+.protection-grid div{
+
+    background:#111827;
+
+    padding:25px;
+
+    border-radius:15px;
+}
+
+/* ==========================
+   CONCLUSÃO
+========================== */
+
+.conclusion{
+
+    text-align:center;
+}
+
+.conclusion p{
+
+    max-width:900px;
+
+    margin:auto;
+
+    color:#cbd5e1;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+
+    text-align:center;
+
+    padding:40px;
+
+    background:#020617;
+
+    color:#94a3b8;
+}
+
+/* ==========================
+   RESPONSIVO
+========================== */
+
+@media(max-width:768px){
+
+    nav{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+
+    .wheel{
+        width:260px;
+        height:260px;
+    }
+
+    .wheel-center{
+        width:80px;
+        height:80px;
+    }
+
+    section{
+        padding:80px 20px;
+    }
+
+}

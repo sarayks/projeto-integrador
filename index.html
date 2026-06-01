@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projeto Educativo - Perigos na Web</title>
+
+    <link rel="stylesheet" href="styleee.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Overlay Inicial -->
+
+    <div id="intro-overlay">
+
+        <div class="intro-box">
+
+            <h1>🔒 Projeto Educativo</h1>
+
+            <p>
+                Esta página demonstra técnicas frequentemente usadas em golpes online.
+            </p>
+
+            <button id="startBtn">
+                Entrar na Demonstração
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="logo">
+
+            Segurança Digital
+
+        </div>
+
+        <nav>
+
+            <a href="#inicio">Início</a>
+
+            <a href="#golpes">Golpes</a>
+
+            <a href="#sinais">Sinais</a>
+
+            <a href="#protecao">Proteção</a>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero -->
+
+    <section id="inicio" class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                Projeto Escolar
+            </span>
+
+            <h1>
+                Como Golpes Online Manipulam Usuários
+            </h1>
+
+            <p>
+
+                Esta demonstração mostra técnicas de urgência,
+                recompensa falsa, engenharia social e manipulação
+                psicológica utilizadas por golpistas.
+
+            </p>
+
+            <button class="primary-btn">
+
+                Iniciar Simulação
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Barra de Progresso -->
+
+    <section class="progress-section">
+
+        <h2>
+
+            Simulação de Engajamento
+
+        </h2>
+
+        <div class="progress-container">
+
+            <div class="progress-bar" id="progressBar">
+
+            </div>
+
+        </div>
+
+        <p id="progressText">
+
+            Participação simulada: 0%
+
+        </p>
+
+    </section>
+
+    <!-- Notificações -->
+
+    <section class="notifications">
+
+        <h2>
+
+            Notificações Simuladas
+
+        </h2>
+
+        <div id="notificationArea">
+
+        </div>
+
+    </section>
+
+    <!-- Roda -->
+
+    <section class="wheel-section">
+
+        <h2>
+
+            Exemplo de Recompensa Falsa
+
+        </h2>
+
+        <p>
+
+            Muitas páginas usam jogos e sorteios para incentivar
+            cliques impulsivos.
+
+        </p>
+
+        <div class="wheel-wrapper">
+
+            <div class="wheel" id="wheel">
+
+                <div class="wheel-center">
+
+                    GIRAR
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button id="spinButton">
+
+            Girar Roda
+
+        </button>
+
+        <div id="wheelResult">
+
+        </div>
+
+    </section>
+
+    <!-- Técnicas -->
+
+    <section id="golpes" class="cards-section">
+
+        <h2>
+
+            Técnicas Utilizadas por Golpistas
+
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>⏰ Urgência</h3>
+
+                <p>
+
+                    Faz a vítima acreditar que precisa agir imediatamente.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🎁 Recompensa</h3>
+
+                <p>
+
+                    Promessas exageradas para chamar atenção.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>😨 Medo</h3>
+
+                <p>
+
+                    Alertas falsos de vírus ou bloqueios.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>👥 Prova Social</h3>
+
+                <p>
+
+                    Comentários e resultados falsificados.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Sinais -->
+
+    <section id="sinais" class="warning-section">
+
+        <h2>
+
+            Principais Sinais de Alerta
+
+        </h2>
+
+        <ul>
+
+            <li>Promessas irreais de dinheiro fácil.</li>
+
+            <li>Pressão para agir rapidamente.</li>
+
+            <li>Pedidos de informações pessoais.</li>
+
+            <li>Links suspeitos.</li>
+
+            <li>Erros de português.</li>
+
+            <li>Falta de informações da empresa.</li>
+
+        </ul>
+
+    </section>
+
+    <!-- Modal -->
+
+    <div id="virusModal" class="modal">
+
+        <div class="modal-content">
+
+            <h2>
+
+                ⚠️ ALERTA SIMULADO
+
+            </h2>
+
+            <p>
+
+                Seu dispositivo foi "infectado".
+
+            </p>
+
+            <p>
+
+                Esta mensagem é falsa e faz parte da demonstração.
+
+            </p>
+
+            <button id="closeModal">
+
+                Entendi
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Proteção -->
+
+    <section id="protecao" class="protection-section">
+
+        <h2>
+
+            Como se Proteger
+
+        </h2>
+
+        <div class="protection-grid">
+
+            <div>
+
+                ✔ Verifique a URL.
+
+            </div>
+
+            <div>
+
+                ✔ Desconfie de promessas exageradas.
+
+            </div>
+
+            <div>
+
+                ✔ Não forneça dados sem confirmar a origem.
+
+            </div>
+
+            <div>
+
+                ✔ Use autenticação em dois fatores.
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Conclusão -->
+
+    <section class="conclusion">
+
+        <h2>
+
+            O Objetivo Desta Simulação
+
+        </h2>
+
+        <p>
+
+            Demonstrar como elementos visuais e gatilhos psicológicos
+            podem ser usados para convencer pessoas a tomar decisões
+            precipitadas na internet.
+
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            Projeto Educativo sobre Segurança Digital
+
+        </p>
+
+        <p>
+
+            Desenvolvido para fins acadêmicos.
+
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
