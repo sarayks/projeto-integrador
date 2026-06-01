@@ -1,392 +1,298 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demonstração Educativa</title>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
 
-    <title>Projeto Educativo - Perigos na Web</title>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-    <link rel="stylesheet" href="styleee.css">
+body{
+    background:black;
+    color:#00ff00;
+    font-family:Consolas, monospace;
+    overflow:hidden;
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+#inicio{
+    position:fixed;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    text-align:center;
+}
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+button{
+    padding:15px 30px;
+    border:none;
+    cursor:pointer;
+    font-size:18px;
+    background:#00aa00;
+    color:white;
+    border-radius:10px;
+}
 
+#terminal{
+    display:none;
+    position:fixed;
+    inset:0;
+    padding:20px;
+    white-space:pre-wrap;
+    overflow:auto;
+}
+
+.popup{
+    position:absolute;
+    width:260px;
+    background:white;
+    color:black;
+    border:3px solid red;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 20px red;
+}
+
+.popup h3{
+    color:red;
+    margin-bottom:10px;
+}
+
+.tremor{
+    animation:tremor .15s infinite;
+}
+
+@keyframes tremor{
+    0%{transform:translate(3px,0);}
+    25%{transform:translate(-3px,0);}
+    50%{transform:translate(0,3px);}
+    75%{transform:translate(0,-3px);}
+    100%{transform:translate(3px,0);}
+}
+
+#final{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#001100;
+    color:white;
+    padding:40px;
+    text-align:center;
+    overflow:auto;
+}
+
+#final h1{
+    margin-bottom:20px;
+}
+
+</style>
 </head>
-
 <body>
 
-    <!-- Overlay Inicial -->
+<div id="inicio">
 
-    <div id="intro-overlay">
+    <h1>🔒 Projeto Educativo</h1>
 
-        <div class="intro-box">
+    <p>
+        Demonstração de técnicas visuais usadas para assustar usuários.
+    </p>
 
-            <h1>🔒 Projeto Educativo</h1>
+    <button onclick="iniciar()">
+        Iniciar Demonstração
+    </button>
 
-            <p>
-                Esta página demonstra técnicas frequentemente usadas em golpes online.
-            </p>
+</div>
 
-            <button id="startBtn">
-                Entrar na Demonstração
-            </button>
+<div id="terminal"></div>
 
-        </div>
+<div id="final">
 
-    </div>
+    <h1>✅ Demonstração Encerrada</h1>
 
-    <!-- Header -->
+    <p>
+        Nada aconteceu com seu dispositivo.
+    </p>
 
-    <header>
+    <br>
 
-        <div class="logo">
+    <p>
+        O objetivo desta atividade foi mostrar como alguns sites usam:
+    </p>
 
-            Segurança Digital
+    <br>
 
-        </div>
+    <p>• Mensagens alarmantes</p>
+    <p>• Urgência</p>
+    <p>• Medo</p>
+    <p>• Pop-ups exagerados</p>
+    <p>• Engenharia social</p>
 
-        <nav>
+</div>
 
-            <a href="#inicio">Início</a>
+<script>
 
-            <a href="#golpes">Golpes</a>
+let textoTerminal = `
+> Conectando...
 
-            <a href="#sinais">Sinais</a>
+> Verificando sistema...
 
-            <a href="#protecao">Proteção</a>
+> Carregando módulos...
 
-        </nav>
+> Escaneando arquivos...
 
-    </header>
+> Verificando integridade...
 
-    <!-- Hero -->
+> Simulação educativa iniciada...
+`;
 
-    <section id="inicio" class="hero">
+function falar(texto){
 
-        <div class="hero-content">
+    speechSynthesis.cancel();
 
-            <span class="tag">
-                Projeto Escolar
-            </span>
+    const voz =
+    new SpeechSynthesisUtterance(texto);
 
-            <h1>
-                Como Golpes Online Manipulam Usuários
-            </h1>
+    voz.lang = "pt-BR";
 
-            <p>
+    voz.rate = 1;
 
-                Esta demonstração mostra técnicas de urgência,
-                recompensa falsa, engenharia social e manipulação
-                psicológica utilizadas por golpistas.
+    voz.pitch = 1;
 
-            </p>
+    const vozes =
+    speechSynthesis.getVoices();
 
-            <button class="primary-btn">
+    const vozBR =
+    vozes.find(v =>
+        v.lang.includes("pt")
+    );
 
-                Iniciar Simulação
+    if(vozBR){
+        voz.voice = vozBR;
+    }
 
-            </button>
+    speechSynthesis.speak(voz);
 
-        </div>
+}
 
-    </section>
 
-    <!-- Barra de Progresso -->
+function iniciar(){
 
-    <section class="progress-section">
+    document.getElementById("inicio").style.display="none";
 
-        <h2>
+    const terminal =
+    document.getElementById("terminal");
 
-            Simulação de Engajamento
+    terminal.style.display="block";
 
-        </h2>
+    falar("Atenção. Demonstração educativa iniciada.");
 
-        <div class="progress-container">
+    let i = 0;
 
-            <div class="progress-bar" id="progressBar">
+    function digitar(){
 
-            </div>
+        if(i < textoTerminal.length){
 
-        </div>
+            terminal.textContent +=
+            textoTerminal.charAt(i);
 
-        <p id="progressText">
+            i++;
 
-            Participação simulada: 0%
+            setTimeout(digitar,40);
 
-        </p>
+        }else{
 
-    </section>
+            iniciarEfeitos();
 
-    <!-- Notificações -->
+        }
 
-    <section class="notifications">
+    }
 
-        <h2>
+    digitar();
 
-            Notificações Simuladas
+}
 
-        </h2>
+function iniciarEfeitos(){
 
-        <div id="notificationArea">
+    document.body.classList.add("tremor");
 
-        </div>
+    let contador = 0;
 
-    </section>
+    const intervalo = setInterval(()=>{
 
-    <!-- Roda -->
+        criarPopup();
 
-    <section class="wheel-section">
+        contador++;
 
-        <h2>
+        if(contador === 5){
 
-            Exemplo de Recompensa Falsa
+            falar("Atenção. Esta é apenas uma demonstração.");
 
-        </h2>
+        }
 
-        <p>
+        if(contador >= 10){
 
-            Muitas páginas usam jogos e sorteios para incentivar
-            cliques impulsivos.
+            clearInterval(intervalo);
 
-        </p>
+            finalizar();
 
-        <div class="wheel-wrapper">
+        }
 
-            <div class="wheel" id="wheel">
+    },1000);
 
-                <div class="wheel-center">
+}
 
-                    GIRAR
+function criarPopup(){
 
-                </div>
+    const popup =
+    document.createElement("div");
 
-            </div>
+    popup.className = "popup";
 
-        </div>
+    popup.style.left =
+    Math.random() *
+    (window.innerWidth - 280) + "px";
 
-        <button id="spinButton">
+    popup.style.top =
+    Math.random() *
+    (window.innerHeight - 180) + "px";
 
-            Girar Roda
+    popup.innerHTML = `
+        <h3>⚠ ALERTA</h3>
+        <p>Demonstração visual em andamento.</p>
+    `;
 
-        </button>
+    document.body.appendChild(popup);
 
-        <div id="wheelResult">
+}
 
-        </div>
+function finalizar(){
 
-    </section>
+    document.body.classList.remove("tremor");
 
-    <!-- Técnicas -->
+    setTimeout(()=>{
 
-    <section id="golpes" class="cards-section">
+        document.getElementById("terminal")
+        .style.display="none";
 
-        <h2>
+        document.querySelectorAll(".popup")
+        .forEach(p=>p.remove());
 
-            Técnicas Utilizadas por Golpistas
+        document.getElementById("final")
+        .style.display="block";
 
-        </h2>
+    },1000);
 
-        <div class="cards">
+}
 
-            <div class="card">
-
-                <h3>⏰ Urgência</h3>
-
-                <p>
-
-                    Faz a vítima acreditar que precisa agir imediatamente.
-
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <h3>🎁 Recompensa</h3>
-
-                <p>
-
-                    Promessas exageradas para chamar atenção.
-
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <h3>😨 Medo</h3>
-
-                <p>
-
-                    Alertas falsos de vírus ou bloqueios.
-
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <h3>👥 Prova Social</h3>
-
-                <p>
-
-                    Comentários e resultados falsificados.
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Sinais -->
-
-    <section id="sinais" class="warning-section">
-
-        <h2>
-
-            Principais Sinais de Alerta
-
-        </h2>
-
-        <ul>
-
-            <li>Promessas irreais de dinheiro fácil.</li>
-
-            <li>Pressão para agir rapidamente.</li>
-
-            <li>Pedidos de informações pessoais.</li>
-
-            <li>Links suspeitos.</li>
-
-            <li>Erros de português.</li>
-
-            <li>Falta de informações da empresa.</li>
-
-        </ul>
-
-    </section>
-
-    <!-- Modal -->
-
-    <div id="virusModal" class="modal">
-
-        <div class="modal-content">
-
-            <h2>
-
-                ⚠️ ALERTA SIMULADO
-
-            </h2>
-
-            <p>
-
-                Seu dispositivo foi "infectado".
-
-            </p>
-
-            <p>
-
-                Esta mensagem é falsa e faz parte da demonstração.
-
-            </p>
-
-            <button id="closeModal">
-
-                Entendi
-
-            </button>
-
-        </div>
-
-    </div>
-
-    <!-- Proteção -->
-
-    <section id="protecao" class="protection-section">
-
-        <h2>
-
-            Como se Proteger
-
-        </h2>
-
-        <div class="protection-grid">
-
-            <div>
-
-                ✔ Verifique a URL.
-
-            </div>
-
-            <div>
-
-                ✔ Desconfie de promessas exageradas.
-
-            </div>
-
-            <div>
-
-                ✔ Não forneça dados sem confirmar a origem.
-
-            </div>
-
-            <div>
-
-                ✔ Use autenticação em dois fatores.
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Conclusão -->
-
-    <section class="conclusion">
-
-        <h2>
-
-            O Objetivo Desta Simulação
-
-        </h2>
-
-        <p>
-
-            Demonstrar como elementos visuais e gatilhos psicológicos
-            podem ser usados para convencer pessoas a tomar decisões
-            precipitadas na internet.
-
-        </p>
-
-    </section>
-
-    <!-- Footer -->
-
-    <footer>
-
-        <p>
-
-            Projeto Educativo sobre Segurança Digital
-
-        </p>
-
-        <p>
-
-            Desenvolvido para fins acadêmicos.
-
-        </p>
-
-    </footer>
-
-    <script src="script.js"></script>
+</script>
 
 </body>
-
 </html>

@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     iniciarAnimacoesScroll();
     iniciarBotaoHero();
     iniciarContador();
+    iniciarTerminal();
 
 });
 
@@ -320,5 +321,98 @@ function iniciarContador() {
             `👥 Visitantes da demonstração: ${visitantes}`;
 
     }, 3000);
+
+}
+function iniciarTerminal(){
+
+    const terminal =
+    document.getElementById("terminal");
+
+    const typing =
+    document.getElementById("typing");
+
+    terminal.style.display = "block";
+
+    const texto = `
+
+> Conectando ao sistema...
+
+> Verificando arquivos...
+
+> Analisando processos...
+
+> Acesso autorizado.
+
+> Carregando módulos...
+
+> Escaneando dispositivo...
+
+> Nenhuma ameaça real encontrada.
+
+> Esta é apenas uma demonstração educativa.
+
+`;
+
+    let i = 0;
+
+    function digitar(){
+
+        if(i < texto.length){
+
+            typing.textContent += texto.charAt(i);
+
+            i++;
+
+            setTimeout(
+                digitar,
+                40 + Math.random() * 30
+            );
+
+        }
+
+    }
+
+    digitar();
+
+}
+function iniciarTerminal() {
+
+    const terminal =
+    document.getElementById("terminal");
+
+    if (!terminal) {
+        console.log("Terminal não encontrado");
+        return;
+    }
+
+    terminal.style.display = "block";
+
+    const texto =
+`> Conectando...
+
+> Verificando sistema...
+
+> Carregando módulos...
+
+> Demonstração educativa carregada.
+`;
+
+    let i = 0;
+
+    function digitar() {
+
+        if (i < texto.length) {
+
+            terminal.textContent += texto[i];
+
+            i++;
+
+            setTimeout(digitar, 50);
+
+        }
+
+    }
+
+    digitar();
 
 }
