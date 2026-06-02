@@ -155,33 +155,16 @@ let textoTerminal = `
 
 function falar(texto){
 
-    speechSynthesis.cancel();
-
     const voz =
     new SpeechSynthesisUtterance(texto);
 
     voz.lang = "pt-BR";
-
-    voz.rate = 1;
-
-    voz.pitch = 1;
-
-    const vozes =
-    speechSynthesis.getVoices();
-
-    const vozBR =
-    vozes.find(v =>
-        v.lang.includes("pt")
-    );
-
-    if(vozBR){
-        voz.voice = vozBR;
-    }
+    voz.rate = 0.9;
+    voz.pitch = 0.8;
 
     speechSynthesis.speak(voz);
 
 }
-
 
 function iniciar(){
 
@@ -270,7 +253,7 @@ function criarPopup(){
     `;
 
     document.body.appendChild(popup);
-
+    beepDuplo();
 }
 
 function finalizar(){
@@ -289,6 +272,46 @@ function finalizar(){
         .style.display="block";
 
     },1000);
+
+}
+function beep(){
+
+    const audioContext =
+    new (window.AudioContext ||
+         window.webkitAudioContext)();
+
+    const oscillator =
+    audioContext.createOscillator();
+
+    const gain =
+    audioContext.createGain();
+
+    oscillator.type = "square";
+
+    oscillator.frequency.value = 1200;
+
+    oscillator.connect(gain);
+
+    gain.connect(audioContext.destination);
+
+    gain.gain.value = 0.08;
+
+    oscillator.start();
+
+    oscillator.stop(
+        audioContext.currentTime + 0.12
+    );
+
+}
+function beepDuplo(){
+
+    beep();
+
+    setTimeout(() => {
+
+        beep();
+
+    }, 150);
 
 }
 
